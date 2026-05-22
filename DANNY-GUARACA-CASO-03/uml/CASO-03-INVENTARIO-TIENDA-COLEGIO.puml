@@ -1,0 +1,24 @@
+@startuml
+
+class Producto {
+    - codigo : str
+    - nombre : str
+    - precio : float
+    - stock : int
+
+    + hay_stock(cantidad:int) : bool
+    + modificar_stock(cantidad:int) : bool
+}
+
+class Inventario {
+    - productos : list
+
+    + agregar_producto(producto:Producto)
+    + buscar_producto(codigo:str) : Producto
+    + actualizar_stock(codigo:str, cantidad:int) : bool
+    + consultar_stock(codigo:str) : int
+}
+
+Inventario "1" *-- "*" Producto
+
+@enduml
